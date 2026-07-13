@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nongki's Coffe and Chill</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Media Sosial -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Nongki's <span>Coffee</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#pemesanan">Pemesanan</a></li>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobileMenu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero-section">
+        <div class="hero-content scroll-anim">
+            <h1>Welcome to Nongki's Coffe and Chill</h1>
+            <p>Tempat terbaik untuk menyeduh inspirasi, merajut cerita, dan menikmati secangkir kebahagiaan di tengah sejuknya Bandung.</p>
+            <a href="#pemesanan" class="btn btn-primary">Pesan Sekarang</a>
+        </div>
+    </header>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section section-padding">
+        <div class="container">
+            <h2 class="section-title scroll-anim">Daftar Menu Kami</h2>
+            
+            <h3 class="category-title scroll-anim">Minuman (Drinks)</h3>
+            <div class="menu-grid scroll-anim" id="menu-minuman">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+
+            <h3 class="category-title scroll-anim" style="margin-top: 40px;">Makanan (Food & Pastry)</h3>
+            <div class="menu-grid scroll-anim" id="menu-makanan">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PEMESANAN SECTION -->
+    <section id="pemesanan" class="pemesanan-section section-padding">
+        <div class="container">
+            <h2 class="section-title scroll-anim">Formulir Pemesanan</h2>
+            <div class="pemesanan-wrapper scroll-anim">
+                
+                <!-- Form Input -->
+                <form id="orderForm" class="order-form">
+                    <div class="form-group">
+                        <label for="customerName">Nama Pelanggan *</label>
+                        <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Nomor HP / WhatsApp *</label>
+                        <input type="tel" id="customerPhone" placeholder="Contoh: 08123456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tableNumber">Pilihan Nomor Meja *</label>
+                        <select id="tableNumber" required>
+                            <option value="">-- Pilih Meja --</option>
+                            <!-- Generate by JS -->
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderDate">Tanggal</label>
+                            <input type="date" id="orderDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="orderTime">Jam</label>
+                            <input type="time" id="orderTime">
+                        </div>
+                    </div>
+                    
+                    <!-- POSISI TAMBAHAN BARU: Dropdown Metode Pembayaran -->
+                    <div class="form-group">
+                        <label for="paymentMethod">Metode Pembayaran *</label>
+                        <select id="paymentMethod" required>
+                            <option value="">-- Pilih Metode Pembayaran --</option>
+                            <option value="Tunai / Kasir">Tunai (Bayar langsung di Kasir)</option>
+                            <option value="Transfer Bank">Transfer Bank (BCA / Mandiri)</option>
+                        </select>
+                    </div>
+
+                    <!-- Tempat Menampilkan Instruksi Pembayaran Secara Dinamis -->
+                    <div id="paymentInstructions" class="payment-instructions-box" style="display: none;">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNotes">Catatan Pesanan</label>
+                        <textarea id="orderNotes" rows="3" placeholder="Contoh: Kopi kurang manis, es dipisah..."></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" id="btnSubmitOrder" class="btn btn-success">Kirim Pesanan ke WA</button>
+                        <button type="button" id="btnResetForm" class="btn btn-danger">Reset Form</button>
+                    </div>
+                </form>
+
+                <!-- Keranjang & Tabel Total Ringkasan -->
+                <div class="cart-summary">
+                    <h3>Detail Pesanan Anda</h3>
+                    <div class="table-responsive">
+                        <table class="cart-table" id="cartTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Menu</th>
+                                    <th>Harga</th>
+                                    <th>Jumlah</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="emptyCartRow">
+                                    <td colspan="6" style="text-align: center; color: #888;">Belum ada menu yang dipilih. Klik "Tambah" pada menu di atas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="total-box">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal">Rp 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Pajak (10%):</span>
+                            <span id="summaryTax">Rp 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Biaya Layanan (5%):</span>
+                            <span id="summaryService">Rp 0</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total:</span>
+                            <span id="summaryGrandTotal">Rp 0</span>
+                        </div>
+                    </div>
+                    <button type="button" id="btnPrintReceipt" class="btn btn-primary" style="width: 100%; margin-top: 15px;" disabled>Cetak Struk Pembayaran</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG KAMI SECTION -->
+    <section id="tentang" class="tentang-section section-padding">
+        <div class="container">
+            <h2 class="section-title scroll-anim">Tentang Kami</h2>
+            <div class="tentang-content scroll-anim">
+                <div class="tentang-text">
+                    <p>Berawal dari kecintaan terhadap budaya berkumpul ("nongkrong") masyarakat Bandung, <strong>Nongki's Coffe and Chill</strong> didirikan sebagai ruang komunal ramah yang memadukan kopi berkualitas tinggi, cita rasa kuliner lokal, serta atmosfer kasual yang menenangkan.</p>
+                    
+                    <h4>Visi</h4>
+                    <p>Menjadi coffee shop pilihan utama di Kabupaten Bandung yang menginspirasi kreativitas dan mempererat kebersamaan lewat produk berkualitas serta pelayanan hangat.</p>
+                    
+                    <h4>Misi</h4>
+                    <ul>
+                        <li>Menyajikan biji kopi pilihan dengan standardisasi penyeduhan yang konsisten.</li>
+                        <li>Menghadirkan variasi makanan lokal dan modern yang aman di kantong namun kaya rasa.</li>
+                        <li>Menyediakan tempat yang nyaman (cozy) dilengkapi fasilitas pendukung aktivitas produktif maupun santai.</li>
+                    </ul>
+
+                    <h4>Keunggulan Kami</h4>
+                    <p>Biji kopi nusantara yang fresh, racikan menu tradisional otentik (seperti Cireng Ngojay), area parkir luas, WiFi super cepat, dan pelayanan yang membuat Anda merasa seperti di rumah sendiri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="kontak" class="kontak-section section-padding">
+        <div class="container">
+            <h2 class="section-title scroll-anim">Kontak & Lokasi</h2>
+            <div class="kontak-grid scroll-anim">
+                <!-- Info Detail -->
+                <div class="kontak-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Alamat Cafe</h4>
+                            <p>Jl. Raya Gading Tutuka 2 No. 04, Kab. Bandung, Jawa Barat</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Nomor Telepon</h4>
+                            <p>08986464850</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>iaanadia529@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Jam Operasional</h4>
+                            <p>10.00 - 22.00 WIB (Setiap Hari)</p>
+                        </div>
+                    </div>
+                    <!-- Iframe Google Maps -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.5165213606626!2d107.5190829!3d-7.0659779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6894c25f3cdb61%3A0x633bd2f93976378e!2sJl.%20Gading%20Tutuka%202%2C%20Soreang%2C%20Kec.%20Soreang%2C%20Kabupaten%20Bandung%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Kritik & Saran -->
+                <div class="kontak-form">
+                    <h3>Kritik & Saran</h3>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="fbName">Nama</label>
+                            <input type="text" id="fbName" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fbEmail">Email</label>
+                            <input type="email" id="fbEmail" placeholder="Email Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fbMessage">Pesan / Masukan</label>
+                            <textarea id="fbMessage" rows="5" placeholder="Tulis kritik atau saran Anda di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Masukan ke WA</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>Indri & Nadia 2026 Nongkis Coffee. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://wa.me/628986464850" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STRUK CETAK AREA (Tersembunyi di layar biasa, aktif saat print) -->
+    <div id="print-receipt-template" class="print-only">
+        <div class="print-header">
+            <h2>NONGKI'S COFFEE AND CHILL</h2>
+            <p>Jl. Raya Gading Tutuka 1 No. 04, Kab. Bandung</p>
+            <p>Telp: 08986464850</p>
+            <p>------------------------------------------</p>
+        </div>
+        <div class="print-meta">
+            <p>No. Meja: <span id="p-table"></span></p>
+            <p>Pelanggan: <span id="p-name"></span></p>
+            <p>Metode Bayar: <span id="p-payment"></span></p>
+            <p>Waktu: <span id="p-datetime"></span></p>
+            <p>------------------------------------------</p>
+        </div>
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th>Menu</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="p-items">
+                <!-- Diisi via JS -->
+            </tbody>
+        </table>
+        <div class="print-footer">
+            <p>------------------------------------------</p>
+            <p>Subtotal: <span id="p-subtotal"></span></p>
+            <p>Pajak (10%): <span id="p-tax"></span></p>
+            <p>Service (5%): <span id="p-service"></span></p>
+            <h4>Grand Total: <span id="p-grand"></span></h4>
+            <p>------------------------------------------</p>
+            <p id="p-notes" style="font-style: italic; font-size: 11px;"></p>
+            <br>
+            <p>Terima Kasih Atas Kunjungan Anda!</p>
+            <p>~ Chill Your Day ~</p>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
